@@ -1,0 +1,42 @@
+
+
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const requiredVariables = [
+  "MONGODB_URI"
+];
+
+for (const variable of requiredVariables) {
+  if (!process.env[variable]) {
+    throw new Error(
+      `Missing required environment variable: ${variable}`
+    );
+  }
+}
+
+const env = Object.freeze({
+  NODE_ENV: process.env.NODE_ENV || "development",
+
+  PORT: Number(process.env.PORT) || 8000,
+
+  SERVICE_NAME: process.env.SERVICE_NAME || "authcore",
+
+  MONGODB_URI: process.env.MONGODB_URI,
+
+  REDIS_URL: process.env.REDIS_URL || "redis://127.0.0.1:6379",
+
+  JWT_ISSUER: process.env.JWT_ISSUER || "http://localhost:8000",
+
+  JWT_AUDIENCE: process.env.JWT_AUDIENCE || "authcore-api",
+
+  JWT_ACCESS_TOKEN_TTL:
+    process.env.JWT_ACCESS_TOKEN_TTL || "15m",
+
+  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
+
+  LOG_LEVEL: process.env.LOG_LEVEL || "debug"
+});
+
+export default env;
