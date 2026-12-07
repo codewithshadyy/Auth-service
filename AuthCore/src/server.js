@@ -1,25 +1,48 @@
 
-
-
-
 import env from "./config/env.js";
 import app from "./app.js";
 
-const PORT = process.env.PORT || 8000;
+import {
+  connectMongoDB,
+  disconnectMongoDB
+} from "./database/mongodb.js";
 
-const server = app.listen(PORT, () => {
-  console.log(`AuthCore running on port ${PORT}`);
-  console.log(`Environment: ${env.NODE_ENV || "development"}`);
-});
+let server;
 
+const startServer = async () => {
+  try {
+   
+    await connectMongoDB();
 
-const shutdown = (signal) => {
-  console.log(`${signal} received. Shutting down gracefully...`);
+ 
+    server = app.listen(env.PORT, () => {
+      console.log(`${env.SERVICE_NAME} running on port ${env.PORT}`);
+      console.log(`Environment: ${env.NODE_ENV}`);
+    });
+  } catch (error) {
+    console.error("Application startup failed:", error.message);
+    process.exit(1);
+  }
+};
 
-  server.close(() => {
-    console.log("HTTP server closed.");
+const shutdown = async (signal) => {
+  console.log(`${signal} received. Shutting down...`);
+
+  if (server) {
+    server.close(async () => {
+      try {
+        await disconnectMongoDB();
+        console.log("Application shut down successfully.");
+        process.exit(0);
+      } catch (error) {
+        console.error("Shutdown failed:", error.message);
+        process.exit(1);
+      }
+    });
+  } else {
+    await disconnectMongoDB();
     process.exit(0);
-  });
+  }
 
   setTimeout(() => {
     console.error("Forced shutdown after timeout.");
@@ -29,3 +52,5 @@ const shutdown = (signal) => {
 
 process.on("SIGTERM", () => shutdown("SIGTERM"));
 process.on("SIGINT", () => shutdown("SIGINT"));
+
+startServer();
