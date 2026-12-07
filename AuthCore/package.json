@@ -1,0 +1,24 @@
+{
+  "name": "authcore",
+  "version": "1.0.0",
+  "description": "A production-ready authentication microservice built with Node.js, Express and MongoDB.",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:coverage": "NODE_OPTIONS=--experimental-vm-modules jest --coverage --runInBand"
+  },
+  "keywords": [
+    "authentication",
+    "microservices",
+    "nodejs",
+    "express",
+    "mongodb",
+    "jwt",
+    "authcore"
+  ],
+  "license": "MIT"
+  }
