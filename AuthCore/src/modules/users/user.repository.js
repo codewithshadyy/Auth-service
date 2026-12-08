@@ -19,6 +19,7 @@ class UserRepository {
 
 
   async existsByEmail(email) {
+    
     return User.exists({ email });
   }
 
