@@ -6,7 +6,7 @@ class UserController {
  
   async register(req, res, next) {
     try {
-      const user = await userService.register(req.body);
+      const user = await userService.register(req.validated.body);
 
       return res.status(201).json({
         success: true,
