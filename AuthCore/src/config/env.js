@@ -36,7 +36,10 @@ const env = Object.freeze({
 
   CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
 
-  LOG_LEVEL: process.env.LOG_LEVEL || "debug"
+  LOG_LEVEL: process.env.LOG_LEVEL || "debug",
+JWT_PRIVATE_KEY_PATH: process.env.JWT_PRIVATE_KEY_PATH || "./secrets/jwt-private.pem",
+ JWT_PUBLIC_KEY_PATH: process.env.JWT_PUBLIC_KEY_PATH || "./secrets/jwt-public.pem",
+ JWT_ACCESS_TOKEN_TTL: process.env.JWT_ACCESS_TOKEN_TTL || "15m",
 });
 
 export default env;
