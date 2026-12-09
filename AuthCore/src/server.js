@@ -7,11 +7,15 @@ import {
   disconnectMongoDB
 } from "./database/mongodb.js";
 
+import tokenService from "./modules/tokens/token.service.js";
+
 let server;
 
 const startServer = async () => {
   try {
    
+
+      await tokenService.initialize()
     await connectMongoDB();
 
  
