@@ -40,6 +40,7 @@ const env = Object.freeze({
 JWT_PRIVATE_KEY_PATH: process.env.JWT_PRIVATE_KEY_PATH || "./secrets/jwt-private.pem",
  JWT_PUBLIC_KEY_PATH: process.env.JWT_PUBLIC_KEY_PATH || "./secrets/jwt-public.pem",
  JWT_ACCESS_TOKEN_TTL: process.env.JWT_ACCESS_TOKEN_TTL || "15m",
+ REFRESH_TOKEN_TTL_DAYS: Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7,
 });
 
 export default env;

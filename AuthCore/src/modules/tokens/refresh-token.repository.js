@@ -45,21 +45,25 @@ class RefreshTokenRepository {
   }
 
   
-  async markAsReplaced(tokenId, replacementTokenHash) {
-    return RefreshToken.findByIdAndUpdate(
-      tokenId,
-      {
-        $set: {
-          revokedAt: new Date(),
-          replacedByTokenHash: replacementTokenHash
-        }
-      },
-      {
-        returnDocument: "after",
-        runValidators: true
+async markAsReplaced(tokenId, replacementTokenHash) {
+  return RefreshToken.findOneAndUpdate(
+    {
+      _id: tokenId,
+      revokedAt: null,
+      expiresAt: { $gt: new Date() }
+    },
+    {
+      $set: {
+        revokedAt: new Date(),
+        replacedByTokenHash: replacementTokenHash
       }
-    );
-  }
+    },
+    {
+      returnDocument: "after",
+      runValidators: true
+    }
+  );
+}
 
   async revokeAllForUser(userId) {
     return RefreshToken.updateMany(
