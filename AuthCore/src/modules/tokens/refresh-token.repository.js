@@ -11,9 +11,9 @@ class RefreshTokenRepository {
 
 
   async findByHash(tokenHash) {
-    return RefreshToken.findOne({ tokenHash }).select("+tokenHash");
-  }
-
+  return RefreshToken.findOne({ tokenHash })
+    .select("+tokenHash +replacedByTokenHash");
+}
  
   async revokeById(tokenId) {
     return RefreshToken.findByIdAndUpdate(
