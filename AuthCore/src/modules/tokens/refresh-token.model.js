@@ -15,7 +15,6 @@ const refreshTokenSchema = new mongoose.Schema(
     tokenHash: {
       type: String,
       required: true,
-      unique: true,
       select: false
     },
 
@@ -74,7 +73,6 @@ refreshTokenSchema.index(
   { familyId: 1, revokedAt: 1 },
   { name: "refresh_token_family" }
 );
-
 const RefreshToken = mongoose.model(
   "RefreshToken",
   refreshTokenSchema
