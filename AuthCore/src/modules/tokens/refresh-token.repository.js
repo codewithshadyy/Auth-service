@@ -60,7 +60,8 @@ async markAsReplaced(tokenId, replacementTokenHash) {
     },
     {
       returnDocument: "after",
-      runValidators: true
+      runValidators: true,
+      projection: "+replacedByTokenHash"
     }
   );
 }
