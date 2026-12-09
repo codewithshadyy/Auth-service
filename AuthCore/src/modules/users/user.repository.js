@@ -27,16 +27,17 @@ class UserRepository {
   async create(userData) {
     return User.create(userData);
   }
+  
   async updateById(userId, updateData) {
-    return User.findByIdAndUpdate(
-      userId,
-      { $set: updateData },
-      {
-        new: true,
-        runValidators: true
-      }
-    );
-  }
+  return User.findByIdAndUpdate(
+    userId,
+    { $set: updateData },
+    {
+      returnDocument: "after",
+      runValidators: true
+    }
+  );
+}
 }
 
 export default new UserRepository();
