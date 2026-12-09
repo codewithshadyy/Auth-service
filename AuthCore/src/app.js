@@ -9,6 +9,7 @@ import pinoHttp from "pino-http";
 
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import userRoutes from "./modules/users/user.routes.js"
 
 const app = express();
 
@@ -54,6 +55,9 @@ app.get("/api/v1", (req, res) => {
     message: "AuthCore API v1"
   });
 });
+
+
+app.use('/api/v1/users', userRoutes)
 
 
 app.use(notFound);

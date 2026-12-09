@@ -2,14 +2,14 @@
 
 import {Router}  from "express"
 
-import AppError from "../../errors/AppError"
-import userController from "./user.controller"
 
-import validate from "../../middlewares/validate"
-import { registerUserSchema } from "./user.validation"
+import userController from "./user.controller.js"
+
+import validate from "../../middlewares/validate.js"
+import { registerUserSchema } from "./user.validation.js"
 
 
-router = Router()
+const router = Router()
 
 router.post("/", validate(registerUserSchema), userController.register)
 
